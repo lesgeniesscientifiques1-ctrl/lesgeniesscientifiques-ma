@@ -807,6 +807,107 @@ a { color: inherit; }
   .shot:not(.shot-tall) img { aspect-ratio: 4 / 3; object-fit: cover; }
 }
 
+/* ---------- Remise des diplômes ---------------------------------------- */
+
+.ceremonie {
+  margin-top: clamp(40px, 5.5vw, 72px);
+  padding: clamp(22px, 3.2vw, 44px);
+  background: var(--sand);
+  border-radius: calc(var(--r-card) + 6px);
+}
+
+.ceremonie-head { max-width: 62ch; }
+
+.ceremonie-title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.ceremonie-lede {
+  margin-top: 14px;
+  max-width: 58ch;
+  font-size: clamp(0.96rem, 1.2vw, 1.05rem);
+  line-height: 1.6;
+  color: var(--ink-70);
+  text-wrap: pretty;
+}
+
+.ceremonie-grid {
+  display: grid;
+  gap: clamp(18px, 2.4vw, 30px);
+  margin-top: clamp(24px, 3.2vw, 38px);
+  justify-content: center;
+}
+
+.ceremonie-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ceremonie-frame {
+  width: min(100%, 340px);
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.ceremonie-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: calc(var(--r-card) - 9px);
+  background: #efe6da;
+}
+
+.ceremonie-cap {
+  margin-top: 14px;
+  max-width: 36ch;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ink-55);
+}
+
+@media (min-width: 760px) {
+  .ceremonie-grid { grid-template-columns: repeat(2, minmax(0, 340px)); }
+}
+
+/* ---------- Certifications DELF ---------------------------------------- */
+
+.delf {
+  display: grid;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  margin-top: clamp(20px, 2.6vw, 32px);
+  padding: clamp(20px, 3vw, 40px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+
+.delf-body { max-width: 52ch; }
+
+.delf-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .delf { grid-template-columns: minmax(0, 1fr) 340px; }
+}
+
 /* ---------- Valeurs ---------------------------------------------------- */
 
 .values {

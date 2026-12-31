@@ -1,0 +1,17 @@
+{
+  "name": "Groupe Scolaire Les Génies Scientifiques",
+  "short_name": "Génies Scientifiques",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#FDFCFB",
+  "background_color": "#FDFCFB",
+  "display": "standalone",
+  "start_url": "/",
+  "lang": "fr"
+}

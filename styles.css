@@ -868,6 +868,78 @@ a { color: inherit; }
   background: #efe6da;
 }
 
+.ceremonie-media {
+  position: relative;
+  display: block;
+  border-radius: calc(var(--r-card) - 9px);
+  overflow: hidden;
+  background: #efe6da;
+}
+
+.ceremonie-media .ceremonie-video { border-radius: 0; }
+
+.ceremonie-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ceremonie-play-icon {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(17, 15, 14, 0.58);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.ceremonie-play-icon svg {
+  width: 28px;
+  height: 28px;
+  margin-left: 3px;
+  fill: currentColor;
+}
+
+.ceremonie-play-label {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(17, 15, 14, 0.66);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ceremonie-play:hover .ceremonie-play-icon,
+.ceremonie-play:hover .ceremonie-play-label { background: rgba(17, 15, 14, 0.78); }
+
+.ceremonie-play:hover .ceremonie-play-icon { transform: scale(1.06); }
+
+.ceremonie-play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremonie-play-icon { transition: none; }
+}
+
 .ceremonie-cap {
   margin-top: 14px;
   max-width: 36ch;

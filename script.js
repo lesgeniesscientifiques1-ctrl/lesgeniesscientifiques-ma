@@ -168,3 +168,100 @@
   logo.addEventListener('error', fallback);
   if (logo.complete && logo.naturalWidth === 0) fallback();
 })();
+
+/* ---- Vidéos de la cérémonie : teaser muet, puis vidéo complète avec son -- */
+(function () {
+  var hosts = Array.prototype.slice.call(document.querySelectorAll('.ceremonie-media'));
+  if (!hosts.length) return;
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
+  var quiet = reduce.matches || saveData;
+
+  /* Remplace le teaser par la vidéo complète, avec son et contrôles. */
+  function openFull(host) {
+    var teaser = host.querySelector('video');
+    var button = host.querySelector('.ceremonie-play');
+    var full = host.getAttribute('data-full');
+    if (!teaser || !full) return;
+
+    var video = document.createElement('video');
+    video.className = 'ceremonie-video';
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'metadata');
+    video.width = 432;
+    video.height = 768;
+    if (teaser.getAttribute('poster')) video.setAttribute('poster', teaser.getAttribute('poster'));
+    if (teaser.getAttribute('aria-label')) video.setAttribute('aria-label', teaser.getAttribute('aria-label'));
+    video.src = full;
+
+    host.replaceChild(video, teaser);
+    if (button) button.remove();
+
+    var p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { /* lecture refusée : les contrôles restent disponibles */ });
+    }
+    video.focus({ preventScroll: true });
+  }
+
+  hosts.forEach(function (host) {
+    var teaser = host.querySelector('video');
+    var button = host.querySelector('.ceremonie-play');
+    if (!teaser) return;
+
+    if (button) {
+      button.addEventListener('click', function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        openFull(host);
+      });
+    }
+
+    /* Mouvement réduit ou connexion économe : l'affiche et le bouton suffisent. */
+    if (quiet) return;
+
+    var wanted = false;
+
+    function play() {
+      var p = teaser.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+
+    function load() {
+      if (wanted) return;
+      var src = host.getAttribute('data-teaser');
+      if (!src) return;
+      wanted = true;
+      teaser.muted = true;
+      teaser.src = src;
+      teaser.load();
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { load(); play(); }
+          else if (!teaser.paused) { teaser.pause(); }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.01 });
+      io.observe(teaser);
+    } else {
+      load();
+      play();
+    }
+
+    teaser.addEventListener('error', function () {
+      teaser.removeAttribute('src');
+      teaser.load();
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (!teaser.parentNode) return;
+      if (document.hidden) teaser.pause();
+      else if (wanted) play();
+    });
+  });
+})();

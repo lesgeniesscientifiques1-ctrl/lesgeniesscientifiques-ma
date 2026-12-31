@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /apercu/
 Allow: /
 
 Sitemap: https://lesgeniesscientifiques.ma/sitemap.xml
